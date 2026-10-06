@@ -48,3 +48,227 @@ body {
 .nav-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
+
+/* ─── Print sheet (#print) ─────────────────────────────────────────────────
+   Light "paper" styling scoped under .ps; mirrors a typeset Lancer sheet. */
+.ps {
+  --ps-accent: #a6192e;
+  --ps-dark: #1c1c1f;
+  --ps-light: #f3f1ee;
+  --ps-grey: #6b6b70;
+  min-height: 100vh;
+  background: #d6d4d0;
+  color: var(--ps-dark);
+  font-family: Barlow, Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 10pt;
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.ps-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+}
+.ps-page {
+  box-sizing: border-box;
+  max-width: 8.5in;
+  margin: 1rem auto;
+  padding: 0.7in;
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+.ps-h1 {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--ps-dark);
+  color: #fff;
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  border-bottom: 3pt solid var(--ps-accent);
+}
+.ps-sub {
+  margin: 4pt 0 0;
+  color: var(--ps-grey);
+  font-size: 9pt;
+  letter-spacing: 0.5pt;
+  text-transform: uppercase;
+}
+.ps-h2 {
+  margin: 1.4em 0 0.7em;
+  padding-bottom: 2pt;
+  border-bottom: 1pt solid var(--ps-accent);
+  color: var(--ps-accent);
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 1pt;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+.ps-h3 {
+  margin: 1.1em 0 0.5em;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.8pt;
+  color: var(--ps-accent);
+  text-transform: uppercase;
+  break-after: avoid;
+}
+.ps-grid {
+  display: grid;
+  gap: 6pt;
+}
+.ps-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.ps-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media screen and (max-width: 640px) {
+  .ps-page {
+    padding: 16px;
+    margin: 0;
+  }
+  .ps-cols-3,
+  .ps-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.ps-stat {
+  padding: 6pt 8pt;
+  background: var(--ps-light);
+  border-left: 3pt solid var(--ps-accent);
+  break-inside: avoid;
+}
+.ps-stat-label {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.8pt;
+  color: var(--ps-grey);
+  text-transform: uppercase;
+}
+.ps-stat-value {
+  font-size: 15pt;
+  font-weight: 700;
+}
+.ps-note {
+  margin-left: 4pt;
+  font-size: 8pt;
+  font-weight: 400;
+  color: var(--ps-grey);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ps-skill {
+  padding: 6pt;
+  background: var(--ps-light);
+  border-top: 2pt solid var(--ps-accent);
+  font-size: 9pt;
+  break-inside: avoid;
+}
+.ps-skill-bonus {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--ps-accent);
+}
+.ps-card {
+  margin: 0.7em 0;
+  border: 0.6pt solid var(--ps-grey);
+  border-radius: 2pt;
+  overflow: hidden;
+  break-inside: avoid;
+}
+.ps-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8pt;
+  padding: 5pt 8pt;
+  background: var(--ps-dark);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.6pt;
+  text-transform: uppercase;
+}
+.ps-card-kind {
+  font-size: 8pt;
+  color: #e8b4bc;
+}
+.ps-card-body {
+  padding: 8pt;
+}
+.ps-entry {
+  margin-bottom: 4pt;
+}
+.ps-entry .ps-html {
+  display: inline;
+}
+.ps-html ul {
+  margin: 2pt 0;
+  padding-left: 1.2em;
+  list-style: square;
+}
+.ps-html p {
+  margin: 0 0 3pt;
+}
+.ps-tag {
+  display: inline-block;
+  margin: 0 3pt 3pt 0;
+  padding: 1pt 4pt;
+  border-radius: 2pt;
+  background: var(--ps-dark);
+  color: #fff;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.5pt;
+  text-transform: uppercase;
+}
+.ps-tag-type {
+  background: var(--ps-accent);
+}
+.ps-meta {
+  margin-right: 8pt;
+  font-weight: 600;
+}
+
+@page {
+  size: letter;
+  margin: 0.7in 0.7in 0.8in;
+  @bottom-left {
+    content: 'LANCER · CHARACTER SHEET';
+    font-size: 8pt;
+    color: #6b6b70;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-size: 8pt;
+    color: #6b6b70;
+  }
+}
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  .ps {
+    background: #fff;
+  }
+  .ps-toolbar {
+    display: none;
+  }
+  .ps-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .ps-page + .ps-page {
+    break-before: page;
+  }
+}

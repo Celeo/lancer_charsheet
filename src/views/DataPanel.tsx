@@ -74,6 +74,18 @@ export function DataPanel() {
 
         <div class="bg-base-200 rounded-lg p-4 flex items-center justify-between gap-4">
           <div>
+            <div class="font-mono text-sm font-bold">Print</div>
+            <div class="text-base-content/60 text-xs mt-0.5">
+              Printable pilot + mech sheet — save as PDF from the print dialog
+            </div>
+          </div>
+          <a href="#print" class="btn btn-outline btn-sm font-mono">
+            Print sheet
+          </a>
+        </div>
+
+        <div class="bg-base-200 rounded-lg p-4 flex items-center justify-between gap-4">
+          <div>
             <div class="font-mono text-sm font-bold">Import</div>
             <div class="text-base-content/60 text-xs mt-0.5">
               Load a JSON file — overwrites current character
